@@ -1,0 +1,62 @@
+import { ROLES } from '../utils/constants';
+
+export const mockUsers = [
+  {
+    id: 'usr-1',
+    name: 'Aarav Sharma',
+    email: 'citizen@civicpulse.org',
+    role: ROLES.CITIZEN,
+    phone: '+91 98765 43210',
+    ward: 'Ward 12 - Indiranagar',
+    avatar: '',
+    status: 'active',
+    createdAt: '2026-01-15T09:30:00Z',
+  },
+  {
+    id: 'usr-2',
+    name: 'Priya Nair',
+    email: 'moderator@civicpulse.org',
+    role: ROLES.MODERATOR,
+    phone: '+91 98765 43211',
+    ward: 'Central Zone',
+    avatar: '',
+    status: 'active',
+    createdAt: '2026-01-10T08:00:00Z',
+  },
+  {
+    id: 'usr-3',
+    name: 'Rohan Kulkarni',
+    email: 'department@civicpulse.org',
+    role: ROLES.DEPARTMENT,
+    departmentId: 'dept-1',
+    phone: '+91 98765 43212',
+    ward: 'East Division',
+    avatar: '',
+    status: 'active',
+    createdAt: '2026-01-08T10:15:00Z',
+  },
+  {
+    id: 'usr-4',
+    name: 'Meera Iyer',
+    email: 'admin@civicpulse.org',
+    role: ROLES.ADMIN,
+    phone: '+91 98765 43213',
+    ward: 'Headquarters',
+    avatar: '',
+    status: 'active',
+    createdAt: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'usr-5',
+    name: 'Kabir Verma',
+    email: 'kabir.verma@civicpulse.org',
+    role: ROLES.CITIZEN,
+    phone: '+91 98765 43214',
+    ward: 'Ward 05 - Koramangala',
+    avatar: '',
+    status: 'active',
+    createdAt: '2026-02-04T14:20:00Z',
+  },
+];
+
+export default mockUsers;
