@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -19,7 +20,6 @@ pipeline {
                 echo 'Building React application Docker image'
 
                 sh 'docker build --pull -t civic-pulse:${BUILD_NUMBER} .'
-
                 sh 'docker tag civic-pulse:${BUILD_NUMBER} civic-pulse:latest'
             }
         }
@@ -27,19 +27,49 @@ pipeline {
         stage('Verify Docker Image') {
             steps {
                 sh 'docker image inspect civic-pulse:${BUILD_NUMBER}'
+                echo 'Docker image verified successfully!'
+            }
+        }
 
-                echo 'Docker image built successfully!'
+        stage('Push to Docker Hub') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'dockerhub-credentials',
+                        usernameVariable: 'DOCKERHUB_USERNAME',
+                        passwordVariable: 'DOCKERHUB_TOKEN'
+                    )
+                ]) {
+                    sh '''
+                        echo "$DOCKERHUB_TOKEN" | docker login \
+                            --username "$DOCKERHUB_USERNAME" \
+                            --password-stdin
+
+                        docker tag civic-pulse:${BUILD_NUMBER} \
+                            "$DOCKERHUB_USERNAME/civic-pulse:${BUILD_NUMBER}"
+
+                        docker tag civic-pulse:${BUILD_NUMBER} \
+                            "$DOCKERHUB_USERNAME/civic-pulse:latest"
+
+                        docker push "$DOCKERHUB_USERNAME/civic-pulse:${BUILD_NUMBER}"
+
+                        docker push "$DOCKERHUB_USERNAME/civic-pulse:latest"
+
+                        docker logout
+                    '''
+                }
+
+                echo 'Docker image pushed successfully!'
             }
         }
     }
 
     post {
         success {
-            echo 'Civic Pulse pipeline completed successfully!'
+            echo 'Civic Pulse CI pipeline completed successfully!'
         }
-
         failure {
-            echo 'Pipeline failed. Check the console output.'
+            echo 'Pipeline failed. Check console output.'
         }
     }
 }
