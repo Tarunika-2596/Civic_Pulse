@@ -62,11 +62,30 @@ pipeline {
                 echo 'Docker image pushed successfully!'
             }
         }
+
+        stage('Deploy to Amazon EKS') {
+            steps {
+                echo 'Deploying Civic Pulse to Amazon EKS'
+
+                sh '''
+                    kubectl set image deployment/civicpulse \
+                        civicpulse=tarunikab/civic-pulse:${BUILD_NUMBER}
+
+                    kubectl rollout status deployment/civicpulse \
+                        --timeout=180s
+
+                    kubectl get pods
+                    kubectl get services
+                '''
+
+                echo 'Civic Pulse deployed successfully to EKS!'
+            }
+        }
     }
 
     post {
         success {
-            echo 'Civic Pulse CI pipeline completed successfully!'
+            echo 'Civic Pulse CI/CD pipeline completed successfully!'
         }
         failure {
             echo 'Pipeline failed. Check console output.'
