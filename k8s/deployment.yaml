@@ -1,0 +1,21 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: civicpulse
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: civicpulse
+  template:
+    metadata:
+      labels:
+        app: civicpulse
+    spec:
+      containers:
+        - name: civic-pulse
+          image: tarunikab/civic-pulse:latest
+          ports:
+            - containerPort: 80
